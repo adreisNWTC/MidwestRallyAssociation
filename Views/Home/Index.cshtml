@@ -38,17 +38,17 @@
                                 <p class="driver-name"><b>@d.Driver_First @d.Driver_Last</b></p>
                             </div>
 
-                            <div>
+                            <div class="featured-driver-content">
                                 <div>
-                                    <p><b>Date of Birth: </b>@d.Driver_DOB.ToString("d")</p>
-                                    <p><b>Team: </b>@d.Team.Team_Name</p>
+                                    <p><b>Date of Birth </b><br />@d.Driver_DOB.ToString("d")</p>
+                                    <p><b>Team </b><br />@d.Team.Team_Name</p>
 
                                     <!-- Iterates over the Vehicles list from the Model and displays each year, make, and model -->
                                     @foreach (Vehicle v in Model.Vehicles)
                                     {
                                         if (v.Driver_ID == d.Driver_ID)
                                         {
-                                            <p><b>Vehicle: </b>@v.Vehicle_Year @v.Vehicle_Make @v.Vehicle_Model</p>
+                                            <p><b>Vehicle </b><br />@v.Vehicle_Year @v.Vehicle_Make @v.Vehicle_Model</p>
                                         }
                                     }
                                 </div>

@@ -133,7 +133,7 @@ p {
         display: flex;
         flex-direction: column;
         width: 100%;
-        background-color: lightslategray;
+        background-color: transparent;
     }
 
     .index-section-link {
@@ -150,9 +150,13 @@ p {
         color: yellow;
     }
 
+    .index-section-link > h5 {
+        background-color: transparent;
+    }
+
     .section-home > div > a > h5 {
         padding: 12px;
-        background-color: lightslategray;
+        background-color: transparent;
         width: 100%;
         margin-bottom: 0;
     }
@@ -161,7 +165,7 @@ p {
         display: flex;
         flex-direction: column;
         align-items: center;
-        background-color: lightslategray;
+        background-color: transparent;
     }
 
     .featured-driver-card {
@@ -235,7 +239,7 @@ p {
         display: flex;
         flex-direction: column;
         align-items: center;
-        background-color: lightslategray;
+        background-color: transparent;
     }
 
     .news-cards {
@@ -610,14 +614,34 @@ p {
     }
 
     .nav-link {
-        padding-top: 8px;
-        padding-bottom: 12px;
+        padding: 8px 4px 12px 4px;
+    }
+
+    .featured-driver-card {
+        display: grid;
+        grid-template-columns: 30% 70% 1fr 1fr;
+    }
+
+    .featured-driver-section-one {
+        align-items: start;
+        text-align: center;
+        padding-right: 8px;
+    }
+
+    .featured-driver-content {
+        align-items: center;
+        gap: 8px;
+    }
+
+    .driver-name {
+        text-align: center;
+        width: 100%
     }
 
     .featured-driver-card > div {
         display: flex;
-        align-items: center;
-        justify-content: space-around;
+        justify-content: center;
+        text-align: left;
         width: 100%;
     }
 
@@ -632,6 +656,7 @@ p {
     .top-five-finish-list {
         display: flex;
         flex-direction: column;
+        width: 100%;
     }
 
     .events-cards {
@@ -708,19 +733,24 @@ p {
         display: flex;
         flex-direction: row;
         width: 100%;
+        margin-right: 7%;
     }
 
     .container {
-        width: 100%;
+        min-width: 85.5vw;
         flex-direction: row;
+        align-content: space-between;
         padding: 0;
         margin-left: 7%;
+        margin-right: 7%;
     }
 
     .navbar-nav,
     .navbar-docs {
+        display: flex;
         width: 100%;
         margin-top: 0;
+        justify-content: right;
     }
 
     .nav-image {
@@ -729,6 +759,7 @@ p {
     }
 
     .nav-link {
+        padding: 0 0 5px 0;
         border: none;
     }
 
@@ -739,7 +770,7 @@ p {
     .section-home {
         display: grid;
         grid-template-columns: 20% 60% 20% 1fr 1fr 1fr;
-        background-color: white;
+        background-color: transparent;
     }
 
     .section-drivers {
@@ -766,7 +797,7 @@ p {
         border: 2px 2px 2px 0 solid black;
         width: 100%;
         align-items: center;
-        background-color: lightslategray;
+        background-color: transparent;
     }
 
     .featured-driver {
@@ -781,6 +812,8 @@ p {
     }
 
     .featured-driver-card {
+        display: flex;
+        flex-direction: column;
         text-align: left;
         border-radius: 8px;
         color: black;
@@ -866,7 +899,11 @@ p {
     }
 
     .event-card {
+        flex-direction: column;
+        background-color: white;
+        border-radius: 8px;
         width: 100%;
+        padding: 8px 12px 8px 8px;
     }
 
     .event-card > img {
@@ -875,7 +912,7 @@ p {
     }
 
     .news {
-        background-color: lightslategray;
+        background-color: transparent;
     }
 
     .news-cards {
@@ -971,10 +1008,7 @@ p {
     }
 
     .event-card {
-        flex-direction: column;
-        background-color: white;
-        border-radius: 8px;
-        padding: 8px;
+
         width: 100%;
     }
 
