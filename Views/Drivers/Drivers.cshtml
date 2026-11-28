@@ -1,0 +1,69 @@
+﻿@using MidwestRallyAssociation.Models
+@using MidwestRallyAssociation.Models.EntityFramework
+@model DriverVehicle
+
+@{
+    ViewBag.Title = "Drivers";
+}
+
+<main class="body-main">
+    <div class="main-container">
+        <div class="race-title-drivers">
+            <h3 class="race-title">Drivers</h3>
+        </div>
+        
+        <section class="section-drivers">
+            <div class="filtering">
+                <h3 class="search-filter-title">Filter</h3>
+                @using (Html.BeginForm("Index", "Drivers", FormMethod.Get))
+                {
+                    <div class="filter-form">
+                        <div>
+                            <p>Team</p>
+                            <p>@Html.DropDownListFor(a => a.TeamSelected, Model.AllTeams, "Please select a team")</p>
+                        </div>
+                        
+                        <div>
+                            <p>Vehicle Make</p>
+                            <p>@Html.DropDownListFor(t => t.VehicleMakeSelected, Model.AllVehicleMakes, "Please select a vehicle make")</p>
+                        </div>
+                        
+                        <input class="filter-button" type="submit" value="Filter" />
+                    </div>
+                }
+            </div>
+            <div class="driver-list">
+                <div class="card-grid">
+                    @foreach (Driver d in Model.Drivers)
+                    {
+                        <div class="driver-card">
+                            @foreach (Vehicle v in Model.Vehicles)
+                            {
+                                if (d.Driver_ID == v.Driver_ID)
+                                {
+                                    <a href="~/Content/Images/Drivers/@d.Driver_First @d.Driver_Last/vehicle.png" data-toggle="lightbox">
+                                        <img src="~/Content/Images/Drivers/@d.Driver_First @d.Driver_Last/vehicle.png" width="200" height="146" />
+                                    </a>
+                                }
+
+                            }
+                            <div class="driver-card-content">
+                                <p><b>@d.Driver_First @d.Driver_Last</b></p>
+
+                                @foreach (Vehicle v in Model.Vehicles)
+                                {
+                                    if (v.Driver_ID == d.Driver_ID)
+                                    {
+                                        <p><b>Vehicle:</b> @v.Vehicle_Year @v.Vehicle_Make @v.Vehicle_Model</p>
+                                    }
+                                }
+                                <p><b>Team:</b> @d.Team.Team_Name</p>
+                                <p><b>DOB:</b> @d.Driver_DOB.ToString("d")</p>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </section>
+    </div>
+</main>

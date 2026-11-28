@@ -1,0 +1,176 @@
+﻿@using MidwestRallyAssociation.Models;
+@using MidwestRallyAssociation.Models.EntityFramework;
+
+@model Index
+
+@{
+    ViewBag.Title = "Home";
+}
+
+<main class="body-main">
+    <div class="main-container">
+
+        <div class="race-title-index">
+            <h3 class="race-title">Home</h3>
+        </div>
+
+        <section class="section-home">
+            <div class="featured-driver">
+
+                <a class="index-section-link"
+                   data-bs-toggle="collapse"
+                   href=".featured-driver-card"
+                   role="button" aria-expanded="true"
+                   aria-controls="featured-driver-card">
+                    <h5>Featured Driver</h5>
+                </a>
+
+                <div class="featured-driver-card show">
+                    @foreach (Driver d in Model.Drivers)
+                    {
+
+                        <!-- Checks the DOB Month of each driver, then displays their card in the featured cards -->
+                        <!-- if their birth month matches the current month -->
+                        if (d.Driver_DOB.Month == DateTime.Today.Month)
+                        {
+                            <div class="featured-driver-section-one">
+                                <img src="~/Content/Images/Drivers/@d.Driver_First @d.Driver_Last/vehicle.png" />
+                                <p class="driver-name"><b>@d.Driver_First @d.Driver_Last</b></p>
+                            </div>
+
+                            <div>
+                                <div>
+                                    <p><b>Date of Birth: </b>@d.Driver_DOB.ToString("d")</p>
+                                    <p><b>Team: </b>@d.Team.Team_Name</p>
+
+                                    <!-- Iterates over the Vehicles list from the Model and displays each year, make, and model -->
+                                    @foreach (Vehicle v in Model.Vehicles)
+                                    {
+                                        if (v.Driver_ID == d.Driver_ID)
+                                        {
+                                            <p><b>Vehicle: </b>@v.Vehicle_Year @v.Vehicle_Make @v.Vehicle_Model</p>
+                                        }
+                                    }
+                                </div>
+                                <br />
+                                <div class="wins">
+                                    <p><b>Wins:</b></p>
+                                    <ul class="wins-list">
+
+                                        <!-- Iterates through the EventResults Model list, and then displays any event the driver has won, -->
+                                        <!-- along with the appropriate winnings -->
+                                        @foreach (EventResult ev in Model.EventResults)
+                                        {
+                                            if (ev.Driver_ID == d.Driver_ID && ev.FinishingPosition == 1)
+                                            {
+                                                <li>
+                                                    @ev.RaceEvent.Event_Name<br />
+                                                    <i>Prize: </i>$@ev.Winnings
+                                                </li>
+                                            }
+                                        }
+                                    </ul>
+                                    <p><b>Top 5 Finish:</b></p>
+                                    <ul class="top-five-finish-list">
+
+                                        <!-- Iterates through the EventResults Model list to modify the FinishingPosition string -->
+                                        <!-- Depending on placement, a different suffix will be used to format the string -->
+                                        @foreach (EventResult ev in Model.EventResults)
+                                        {
+                                            if (ev.Driver_ID == d.Driver_ID && ev.FinishingPosition < 6 && ev.FinishingPosition > 0)
+                                            {
+                                                if (ev.FinishingPosition == 1)
+                                                {
+                                                    <li>@($"{ev.RaceEvent.Event_Name}" + " - " + $"{ev.FinishingPosition}" + "st")</li>
+                                                }
+                                                else if (ev.FinishingPosition == 2)
+                                                {
+                                                    <li>@($"{ev.RaceEvent.Event_Name}" + " - " + $"{ev.FinishingPosition}" + "nd")</li>
+                                                }
+                                                else if (ev.FinishingPosition == 3)
+                                                {
+                                                    <li>@($"{ev.RaceEvent.Event_Name}" + " - " + $"{ev.FinishingPosition}" + "rd")</li>
+                                                }
+                                                else
+                                                {
+                                                    @($"{ev.RaceEvent.Event_Name}" + " - " + $"{ev.FinishingPosition}" + "th")
+                                                }
+                                            }
+                                        }
+                                    </ul>
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+
+            <div class="news">
+
+                <a class="index-section-link"
+                   data-bs-toggle="collapse"
+                   href=".news-cards"
+                   role="button" aria-expanded="false"
+                   aria-controls="news-cards show">
+                    <h5>News</h5>
+                </a>
+                
+                <div class="news-cards show">
+
+                    <!-- Iterate through the RaceEvents Model list to generate news cards filled with content on events -->
+                    <!-- that have already happened. Each card has a formatted date, Event name, stage surface type, -->
+                    <!-- and a race report -->
+                    @foreach (RaceEvent re in Model.RaceEvents)
+                    {
+                        if (re.Event_Date < DateTime.Today)
+                        {
+                            <div class="news-info">
+                                <div class="news-desc">
+                                    <h7 class="news-card-title"><b>@re.Event_Date.ToString("d")</b></h7>
+                                    <p>@re.Event_Name - @re.RaceLocation.Location_Surface Stage</p>
+                                    <p>
+                                        <b>Race Report: </b>Lorem ipsum dolor sit amet consectetur adipisicing elit ab accusantium
+                                        aliquid architecto aspernatur.
+                                    </p>
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+
+            <div class="upcoming-events">
+
+                <a 
+                   class="index-section-link"
+                   data-bs-toggle="collapse"
+                   href=".events-cards"
+                   role="button" aria-expanded="false"
+                   aria-controls="events-cards">
+                    
+                    <h5>Upcoming Events</h5>
+                </a>
+                
+                <div class="events-cards show">
+
+                    <!-- Iterates through the RaceEvents Model list to generate cards for any upcoming events -->
+                    <!-- Each card has a related image, name, location, and date + time -->
+                    @foreach (RaceEvent re in Model.RaceEvents)
+                    {
+                        if (re.Event_Date > DateTime.Today)
+                        {
+                            <div class="event-card">
+                                <img src="~/Content/Images/Tracks/@re.Event_Name/promo.png" width="150" height="146" />
+                                <div>
+                                    <p><b>@re.Event_Name</b></p>
+                                    <p>@re.RaceLocation.Location_Name</p>
+                                    <p>@re.Event_Date.ToString("d") at @re.Event_Date.AddHours(15).ToString("t")</p>
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+        </section>
+    </div>
+</main>

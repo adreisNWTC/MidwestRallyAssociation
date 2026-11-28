@@ -1,0 +1,1095 @@
+﻿html {
+    background: linear-gradient(180deg, rgb(20, 71, 138), black);
+    background-repeat: no-repeat;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(180deg, rgb(20, 71, 138), black);
+    text-align: center;
+}
+
+.body-main {
+    width: 85%;
+    margin: 0 auto;
+    margin-top: 56px;
+    margin-bottom: 40px;
+    height: 100%;
+}
+
+h3,
+p {
+    margin-bottom: 0;
+}
+
+@media (min-width: 500px) {
+    .render-body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        min-height: 100%;
+        background: transparent;
+    }
+
+    .body-main {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        align-items: center;
+        margin-top: 56px;
+    }
+
+    h1 {
+        margin-bottom: 8px;
+        padding: 8px;
+        background-color: white;
+        border: 1px solid white;
+        border-radius: 8px;
+    }
+
+    .navbar {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background-color: rgb(20, 71, 138);
+        width: 100%;
+        gap: 8px;
+        position: fixed;
+        top: 0;
+        left: 0;
+    }
+
+    .container {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        width: 100%;
+        margin: 0;
+    }
+
+    .nav-image {
+        display: flex;
+        align-self: center;
+    }
+
+    .navbar-nav,
+    .navbar-docs {
+        display: flex;
+        width: 100%;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .logo-container {
+        background-color: rgb(20, 71, 138);
+    }
+
+    .navbar-toggler {
+        width: 100%;
+        background-color: rgb(20, 71, 138);
+    }
+
+    .navbar-toggler:focus {
+        border: 2px solid white;
+        box-shadow: none;
+    }
+
+    .navbar-collapse {
+        width: 100%;
+    }
+
+    .navbar-nav > li {
+        width: 100%;
+    }
+
+    .nav-link {
+        display: flex;
+        border-radius: 8px;
+        justify-content: center;
+        gap: 4px;
+        color: rgb(20, 71, 138);
+        background-color: white;
+        box-shadow: black 0px -5px inset;
+        font-weight: bold;
+    }
+
+    .nav-link:hover {
+        background-color: rgb(227, 227, 227);
+    }
+
+    .nav-link:active {
+        color: white;
+        background-color: black;
+    }
+
+    .main-container {
+        width: 100%;
+    }
+
+    .section-home {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        background-color: lightslategray;
+    }
+
+    .index-section-link {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        text-decoration: none;
+        color: white;
+        background-color: rgb(20, 71, 138);
+        margin-bottom: 0;
+    }
+
+    .index-section-link:hover {
+        color: yellow;
+    }
+
+    .section-home > div > a > h5 {
+        padding: 12px;
+        background-color: lightslategray;
+        width: 100%;
+        margin-bottom: 0;
+    }
+
+    .featured-driver {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background-color: lightslategray;
+    }
+
+    .featured-driver-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 95%;
+        padding: 10px;
+        background-color: white;
+        border-radius: 8px;
+        box-shadow: black -5px -5px inset;
+    }
+
+    .featured-driver-card > div > img {
+        width: 100%;
+        max-width: 300px;
+        border: 2px solid black;
+        border-radius: 8px;
+    }
+
+    .featured-driver-section-one {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .wins-list,
+    .top-five-finish-list {
+        list-style-type: none;
+        padding-left: 0;
+    }
+
+    .filtering {
+        background: black;
+    }
+
+    .search-filter-title {
+        color: white;
+    }
+
+    .filter-form {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px;
+        color: white;
+        width: 100%;
+        gap: 16px;
+    }
+
+    .filter-form > div {
+        display: grid;
+        grid-template-columns: 40% 60% 1fr 1fr;
+        text-align: center;
+        align-items: center;
+        width: 100%;
+    }
+
+    .filter-form > div > h5 {
+        margin: 0;
+    }
+
+    .filter-button {
+        padding: 4px;
+        margin-top: 16px;
+        width: 100%;
+    }
+
+    .news {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background-color: lightslategray;
+    }
+
+    .news-cards {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        gap: 8px;
+    }
+
+    .news-info {
+        display: flex;
+        padding: 8px;
+        width: 95%;
+        border-radius: 8px;
+        background-color: white;
+        box-shadow: black -5px -5px inset;
+    }
+
+    .news-img {
+        border-right: 2px solid black;
+        border-bottom: 2px solid black;
+        border-radius: 8px;
+        height: max-content;
+    }
+
+    .news-desc {
+        text-align: left;
+        width: 100%;
+        padding-left: 4px;
+    }
+
+    .news-card-title {
+        font-weight: bold;
+    }
+
+    .upcoming-events {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .events-cards {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        width: 95%;
+    }
+
+    .event-card {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px;
+        border-radius: 8px;
+        background-color: white;
+        width: 100%;
+        gap: 8px;
+        box-shadow: black -5px -5px inset;
+    }
+
+    .event-card > img {
+        border: 2px solid black;
+        border-radius: 8px;
+    }
+
+    .events {
+        display: grid;
+        grid-template-columns: 100% auto;
+        width: 100%;
+        background: linear-gradient(180deg, rgb(20, 71, 138), black);
+    }
+
+    .event-container {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        padding: 8px;
+    }
+
+    .event-table {
+        width: 100%;
+        text-align: center;
+        background-color: none;
+        margin-top: 4px;
+        margin-bottom: 16px;
+    }
+
+    .table-header {
+        padding: 4px;
+        color: white;
+        background-color: rgb(20, 71, 138);
+    }
+
+    .event-table > tbody > tr > td {
+        border-bottom: 1px solid lightslategray;
+        background-color: transparent;
+        color: white;
+        width: 20%;
+        padding: 16px 0 16px 0;
+    }
+
+    .event-locations {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    .search-filter-title {
+        border-bottom: 2px solid black;
+        padding: 8px;
+    }
+
+    #TeamSelected,
+    #VehicleMakeSelected {
+        width: 100%;
+        padding: 8px;
+        text-align: center;
+    }
+
+    .card-grid {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .driver-card {
+        display: flex;
+        width: 95%;
+        height: 150px;
+        border: 2px solid white;
+        border-radius: 16px;
+        justify-content: space-between;
+        align-items: center;
+        color: black;
+        background-color: white;
+        transition: transform 0.1s ease-in-out;
+    }
+
+    .driver-card > a > img {
+        border: 2px solid black;
+        border-top-left-radius: 16px;
+        border-bottom-left-radius: 16px;
+    }
+
+    .driver-card:active {
+        transform: scale(0.98);
+    }
+
+    .driver-card-content {
+        width: 100%;
+    }
+
+    .race-locations {
+        margin-top: 3%;
+        margin-bottom: 8px;
+    }
+
+    .location-card {
+        border: 1px solid white;
+        width: 100%;
+        margin-top: 4px;
+        color: white;
+        gap: 8px;
+    }
+
+    .location-card:active {
+        transform: scale(0.98);
+    }
+
+    .location-card > a > img {
+        width: 100%;
+        height: 200px;
+    }
+
+    .location-card > p {
+        padding: 4px;
+    }
+
+    .race-title-index,
+    .race-title-drivers,
+    .race-title-events,
+    .race-title-results {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px;
+        width: 100%;
+        height: 100%;
+        color: white;
+        margin-top: 50px;
+        text-align: center;
+    }
+
+    .race-title-index {
+        background-color: rgb(0, 0, 0);
+        background-image: url('Images/Backgrounds/EventResults-bg.png');
+        background-position: 150%;
+    }
+
+    .race-title-drivers {
+        background-color: rgb(0, 0, 0);
+        background-image: url('Images/Backgrounds/EventResults-bg.png');
+        background-position: 150%;
+    }
+
+    .race-title-events {
+        background-color: rgb(0, 0, 0);
+        background-image: url('Images/Backgrounds/title-banner-events.png');
+        background-repeat: no-repeat;
+        background-size: 100%;
+    }
+
+    .race-title-results {
+        background-color: rgb(0, 0, 0);
+        background-image: url('Images/Backgrounds/title-banner-events.png');
+        background-position: 150%;
+    }
+
+    .race-title {
+        border-radius: 8px;
+        width: max-content;
+        align-self: center;
+        padding: 8px;
+        background-color: rgba(0, 0, 0, 0.5)
+    }
+
+    .race-wrapper {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        margin-top: 50px;
+        margin-bottom: 40px;
+    }
+
+    .race-results-container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        width: 100%;
+        margin-top: 10px;
+        gap: 8px;
+        background-image: url("Images/logo-large.png");
+        background-repeat: no-repeat;
+        background-size: 85%;
+        background-position: center;
+        background-attachment: fixed;
+    }
+
+    .race-link {
+        display: flex;
+        justify-content: center;
+        text-align: center;
+        align-self: center;
+        border: 2px solid black;
+        padding: 16px;
+        width: 100%;
+        height: 100%;
+        color: white;
+        background-color: rgb(20, 71, 138);
+        text-decoration: none;
+    }
+
+    .race-link:hover {
+        color: yellow;
+    }
+
+    .race-link:active {
+        color: yellow;
+        transform: scale(0.98);
+    }
+
+    .race-result {
+        display: flex;
+        flex-direction: column;
+        margin: 0 auto;
+        width: 95%;
+    }
+
+    .race-result-card {
+        display: grid;
+        border-radius: 0px;
+    }
+
+    .race-result-headers {
+        text-align: start;
+    }
+
+    .headers {
+        display: grid;
+        grid-template-columns: 30% 40% 10% 20%;
+        border: 1px solid black;
+        width: 100%;
+    }
+
+    .headers > p {
+        border: 1px solid black;
+        color: white;
+        background-color: rgb(20, 71, 138);
+    }
+
+    .race-result-card-content {
+        display: grid;
+        grid-template-columns: 30% 40% 10% 20%;
+        width: 100%;
+        border-bottom: 1px solid black;
+        background-color: rgba(255, 255, 255, 0.9);
+    }
+
+    .race-result-card-content > p {
+        border-left: 1px solid black;
+    }
+
+    .race-result-card {
+        border-radius: 16px;
+    }
+
+    .about,
+    .documentation {
+        margin-top: 50px;
+        background-color: white;
+        width: 100%;
+    }
+
+    .documentation-wrapper {
+        padding: 8px;
+    }
+
+    .resources > a > img {
+        width: 95%;
+        height: 95%;
+        border: 2px solid black;
+        border-radius: 8px;
+    }
+
+    footer {
+        display: flex;
+        flex-direction: column;
+        align-content: center;
+        justify-content: center;
+        color: white;
+        background-color: black;
+        width: 100%;
+        position: fixed;
+        bottom: 0;
+        padding: 8px;
+    }
+}
+
+@media (min-width: 768px) {
+    .container {
+        width: 100%;
+    }
+
+    .navbar-layout {
+        width: 100%;
+        justify-content: left;
+    }
+
+    .navbar-docs {
+        width: 100%;
+    }
+
+    .navbar-nav {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        gap: 8px;
+    }
+
+    .nav-link {
+        padding-top: 8px;
+        padding-bottom: 12px;
+    }
+
+    .featured-driver-card > div {
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        width: 100%;
+    }
+
+    .wins {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .wins-list,
+    .top-five-finish-list {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .events-cards {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .race-result {
+        justify-content: start;
+    }
+
+    .race-link {
+        width: 75%;
+    }
+
+    .card-grid {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .driver-card {
+        display: flex;
+        flex-direction: column;
+        width: 300px;
+        height: 300px;
+        border: 2px solid black;
+        border-radius: 16px;
+        justify-content: center;
+        align-items: center;
+        align-self: center;
+        color: black;
+        background-color: white;
+        transition: transform 0.1s ease-in-out;
+    }
+
+    .documentation-wrapper {
+        padding: 8px;
+    }
+
+    .resources > a > img {
+        width: 50%;
+        height: 50%;
+        border: 2px solid black;
+        border-radius: 8px;
+    }
+}
+
+@media (min-width: 1024px) {
+    body {
+        width: 85%;
+        margin: 0 auto;
+    }
+
+    .body-main {
+        margin-top: 2px;
+    }
+
+    .main-event-container {
+        width: 100%;
+        height: max-content;
+    }
+
+    .main-container {
+        width: 100%;
+        background-color: transparent;
+    }
+
+    .navbar {
+        display: flex;
+        flex-direction: row;
+        width: 100%;
+    }
+
+    .container {
+        width: 100%;
+        flex-direction: row;
+        padding: 0;
+        margin-left: 7%;
+    }
+
+    .navbar-nav,
+    .navbar-docs {
+        width: 100%;
+        margin-top: 0;
+    }
+
+    .nav-image {
+        background-image: url('Images/header-logo.png');
+        margin: 0 8px 0 8px;
+    }
+
+    .nav-link {
+        border: none;
+    }
+
+    .logo-container {
+        width: 100%;
+    }
+
+    .section-home {
+        display: grid;
+        grid-template-columns: 20% 60% 20% 1fr 1fr 1fr;
+        background-color: white;
+    }
+
+    .section-drivers {
+        display: grid;
+        grid-template-columns: 25% 75% 1fr 1fr;
+    }
+
+    .section-home > div > a > h5 {
+        padding: 16px;
+        text-align: left;
+    }
+
+    .section-events {
+        display: flex;
+        align-items: start;
+        width: 100%;
+        background: linear-gradient(180deg, rgb(20, 71, 138), black);
+    }
+
+    .upcoming-events {
+        display: flex;
+        flex-direction: column;
+        flex-wrap: wrap;
+        border: 2px 2px 2px 0 solid black;
+        width: 100%;
+        align-items: center;
+        background-color: lightslategray;
+    }
+
+    .featured-driver {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        height: 100%;
+    }
+
+    .index-section-link {
+
+    }
+
+    .featured-driver-card {
+        text-align: left;
+        border-radius: 8px;
+        color: black;
+        background-color: white;
+        width: 95%;
+        height: 100%;
+        height: max-content;
+        box-shadow: black -5px -5px inset;
+    }
+
+    .featured-driver-card > img {
+        width: 100%;
+        height: 175px;
+    }
+
+    .featured-driver-card > div {
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        text-align: left;
+        width: 100%;
+    }
+
+    .featured-driver-card > div > ul {
+        padding-left: 20px;
+        list-style-type: square;
+    }
+
+    .featured-driver-section-one {
+        align-self: center;
+    }
+
+    .wins {
+        display: flex;
+        align-items: start;
+        justify-content: start;
+        padding-top: 8px;
+    }
+
+    .driver-name {
+        text-align: center;
+        padding-bottom: 8px;
+        width: 100%;
+    }
+
+    .events {
+        display: grid;
+        grid-template-columns: 100% auto;
+        width: 100%;
+        background: linear-gradient(180deg, rgb(20, 71, 138), black);
+    }
+
+    .event-container {
+        padding: 0;
+    }
+
+    .event-table {
+        text-align: center;
+    }
+
+    .table-header {
+        font-weight: bold;
+    }
+
+    .event-table > tbody > tr:hover {
+        background-color: rgb(20, 71, 138);
+    }
+
+    .event-locations {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    .location-card {
+        width: 100%;
+    }
+
+    .events-cards {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .event-card {
+        width: 100%;
+    }
+
+    .event-card > img {
+        width: 100%;
+        height: 175px;
+    }
+
+    .news {
+        background-color: lightslategray;
+    }
+
+    .news-cards {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        gap: 1.25rem;
+    }
+
+    .news-info {
+        display: flex;
+        padding: 8px;
+        width: 100%;
+        border-radius: 8px;
+        background-color: white;
+        box-shadow: black -5px -5px inset;
+    }
+
+    .news-img {
+        border-right: 2px solid black;
+        border-bottom: 2px solid black;
+        border-radius: 8px;
+        height: max-content;
+    }
+
+    .news-desc {
+        text-align: left;
+        width: 100%;
+        padding-left: 4px;
+    }
+
+    .news-card-title {
+        font-weight: bold;
+    }
+
+    .filtering {
+        display: flex;
+        flex-direction: column;
+        padding: 8px 0 8px 0;
+        background-color: rgb(20, 71, 138);
+        height: max-content;
+        border-bottom: 2px solid black;
+        border-right: 2px solid black;
+    }
+
+    .search-filter-title {
+        color: white;
+    }
+
+    .filter-form {
+        color: white;
+    }
+
+    .driver-list {
+        background-color: transparent;
+        align-items: center;
+        width: 100%;
+    }
+
+    .card-grid {
+        justify-content: left;
+        padding: 8px;
+        margin-left: 0px;
+        gap: 2px;
+    }
+
+    .driver-card {
+        display: flex;
+        flex-direction: column;
+        width: 300px;
+        height: 300px;
+        border-radius: 16px;
+        justify-content: center;
+        align-items: center;
+        align-self: center;
+        color: black;
+        background-color: white;
+        transition: transform 0.1s ease-in-out;
+    }
+
+    .driver-card > a {
+        border: 2px solid white;
+        border-radius: 16px;
+    }
+
+    .driver-card > a > img {
+        border-radius: 16px;
+    }
+
+    .driver-card:hover {
+        transform: scale(1.02);
+    }
+
+    .event-card {
+        flex-direction: column;
+        background-color: white;
+        border-radius: 8px;
+        padding: 8px;
+        width: 100%;
+    }
+
+    .race-wrapper {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        margin-top: 0px;
+        margin-bottom: 45px;
+    }
+
+    .race-results-container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 8px;
+        background-repeat: no-repeat;
+        background-size: 33%;
+        background-position: center;
+        background-attachment: fixed;
+    }
+
+    .race-title-index,
+    .race-title-drivers, 
+    .race-title-events, 
+    .race-title-results {
+        justify-content: left;
+    }
+
+    .race-title {
+        margin-top: 8px;
+        margin-bottom: 0;
+    }
+
+    .race-result {
+        display: grid;
+        grid-template-columns: 25% 1fr;
+        width: 100%;
+    }
+
+    .race-link {
+        width: 100%;
+    }
+
+    .race-link:hover {
+        color: yellow;
+    }
+
+    .race-result-card {
+        display: grid;
+        border-radius: 0px;
+        border-bottom: 1px solid rgb(20, 71, 138);
+    }
+
+    .race-result-headers {
+        text-align: start;
+    }
+
+    .headers {
+        display: grid;
+        grid-template-columns: 30% 40% 10% 20%;
+        border-radius: 0px;
+        width: 100%;
+    }
+
+    .headers > p {
+        color: white;
+        background-color: rgb(20, 71, 138);
+    }
+
+    .race-result-card-content {
+        display: grid;
+        grid-template-columns: 30% 40% 10% 20%;
+        text-align: center;
+        width: 100%;
+    }
+
+    .about,
+    .documentation {
+        text-align: left;
+        margin-top: 0;
+        margin-bottom: 40px;
+        background-color: transparent;
+        color: white;
+    }
+
+    .documentation-wrapper {
+        padding: 8px;
+    }
+
+    .resources > a > img {
+        width: 50%;
+        height: 50%;
+        border: 2px solid black;
+        border-radius: 8px;
+    }
+}
+
+/* Set padding to keep content from hitting the edges */
+.body-content {
+    background-color: slategray;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+/* Override the default bootstrap behavior where horizontal description lists 
+   will truncate terms that are too long to fit in the left column 
+*/
+.dl-horizontal dt {
+    white-space: normal;
+}
+
+/* Set width on the form input elements since they're 100% wide by default */
+input,
+select,
+textarea {
+    max-width: 280px;
+}
