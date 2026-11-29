@@ -14,8 +14,7 @@ body {
 .body-main {
     width: 85%;
     margin: 0 auto;
-    margin-top: 56px;
-    margin-bottom: 40px;
+    margin-top: 8px;
     height: 100%;
 }
 
@@ -39,7 +38,6 @@ p {
         flex-direction: column;
         width: 100%;
         align-items: center;
-        margin-top: 56px;
     }
 
     h1 {
@@ -52,7 +50,6 @@ p {
 
     .navbar {
         display: flex;
-        flex-direction: column;
         justify-content: space-between;
         background-color: rgb(20, 71, 138);
         width: 100%;
@@ -60,27 +57,41 @@ p {
         position: fixed;
         top: 0;
         left: 0;
+        padding: 0;
+        padding-top: 8px;
     }
 
     .container {
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 20% 80% 1fr 1fr;
         width: 100%;
         margin: 0;
+        flex-wrap: wrap;
     }
 
-    .nav-image {
+    .nav-header {
         display: flex;
-        align-self: center;
+        width: 100%;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 8px;
     }
 
     .navbar-nav,
     .navbar-docs {
         display: flex;
+        flex-direction: column;
         width: 100%;
         justify-content: center;
         gap: 8px;
+        padding-bottom: 8px;
+        border-bottom: 4px solid white;
+    }
+
+    .nav-image {
+        max-width: 86px;
+        max-height: 30px;
     }
 
     .logo-container {
@@ -88,41 +99,79 @@ p {
     }
 
     .navbar-toggler {
-        width: 100%;
+        width: 25%;
+        padding: 8px;
         background-color: rgb(20, 71, 138);
+        border-color: white;
     }
 
     .navbar-toggler:focus {
-        border: 2px solid white;
         box-shadow: none;
+    }
+
+    .navbar-toggler:active {
+        background-color: rgb(29, 105, 206);
+        transform: scale(0.98);
     }
 
     .navbar-collapse {
         width: 100%;
     }
 
-    .navbar-nav > li {
+    .navbar-nav-list-item-home,
+    .navbar-nav-list-item-drivers,
+    .navbar-nav-list-item-events,
+    .navbar-nav-list-item-results,
+    .navbar-nav-list-item-about,
+    .navbar-nav-list-item-docs {
         width: 100%;
-    }
-
-    .nav-link {
         display: flex;
         border-radius: 8px;
         justify-content: center;
         gap: 4px;
         color: rgb(20, 71, 138);
-        background-color: white;
         box-shadow: black 0px -5px inset;
         font-weight: bold;
+        height: 50px;
+        background-color: white;
     }
 
-    .nav-link:hover {
+    .navbar-nav-list-item-home {
+        background-image: url('Images/Nav/home.svg');
+        background-size: 25px;
+        background-position-x: 30%;
+        background-position-y: 40%;
+        background-repeat: no-repeat;
+    }
+
+    .navbar-nav-list-item-drivers {
+        background-image: url('Images/Nav/drivers.svg');
+        background-size: 25px;
+        background-position-x: 30%;
+        background-position-y: 40%;
+        background-repeat: no-repeat;
+    }
+
+    .navbar-nav-list-item > div {
+        width: 100%;
+    }
+
+    .navbar-nav-list-item:hover {
         background-color: rgb(227, 227, 227);
+    }
+
+    .nav-link {
+        width: 100%;
     }
 
     .nav-link:active {
         color: white;
-        background-color: black;
+        background-color: rgb(29, 105, 206);
+    }
+
+    .nav-link-svg {
+        width: max-content;
+        height: 20px;
     }
 
     .main-container {
@@ -562,13 +611,20 @@ p {
 
     .about,
     .documentation {
-        margin-top: 50px;
-        background-color: white;
-        width: 100%;
+        margin-top: 55px;
+        margin-bottom: 40px;
+        color: white;
+        background-color: transparent;
+    }
+
+    .about-img {
+        width: 450px;
+        height: 50%;
+        margin-top: 12px;
+        border: 2px solid black;
     }
 
     .documentation-wrapper {
-        padding: 8px;
     }
 
     .resources > a > img {
@@ -597,6 +653,10 @@ p {
         width: 100%;
     }
 
+    .nav-image {
+        display: flex;
+    }
+
     .navbar-layout {
         width: 100%;
         justify-content: left;
@@ -611,6 +671,8 @@ p {
         justify-content: space-between;
         width: 100%;
         gap: 8px;
+        padding-bottom: 0;
+        border-bottom: none;
     }
 
     .nav-link {
@@ -697,8 +759,10 @@ p {
         transition: transform 0.1s ease-in-out;
     }
 
-    .documentation-wrapper {
+    .docs-section-one > div > div {
+        border: 1px solid white;
         padding: 8px;
+        background-color: rgba(0, 0, 0, 0.2);
     }
 
     .resources > a > img {
@@ -1008,7 +1072,6 @@ p {
     }
 
     .event-card {
-
         width: 100%;
     }
 
@@ -1093,15 +1156,28 @@ p {
         margin-bottom: 40px;
         background-color: transparent;
         color: white;
+        width: 100%;
     }
 
     .documentation-wrapper {
-        padding: 8px;
+
+    }
+
+    .docs-section-one {
+        display: grid;
+        grid-template-columns: 50% 25% 25% 1fr 1fr 1fr;
+        gap: 8px;
+        width: 99%;
+    }
+
+    .docs-section-one > div {
+        width: 100%;
+        border: 1px solid white;
+        padding: 12px;
     }
 
     .resources > a > img {
-        width: 50%;
-        height: 50%;
+        width: 100%;
         border: 2px solid black;
         border-radius: 8px;
     }

@@ -8,8 +8,10 @@ namespace MidwestRallyAssociation.Models
 {
     public class EventsLocations
     {
-        public List<RaceEvent> RaceEvents { get; set; }
+        // EventsLocations holds a list of every race event and race location
+        // available from their respective tables in the database
+        public IEnumerable<RaceEvent> RaceEvents { get; set; }
 
-        public List<RaceLocation> RaceLocations { get; set; } 
+        public IEnumerable<RaceLocation> RaceLocations { get; set; } 
     }
 }

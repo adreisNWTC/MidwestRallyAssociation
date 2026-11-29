@@ -9,10 +9,12 @@ namespace MidwestRallyAssociation.Models
 {
     public class Results
     {
-        public List<EventResult> EventResults { get; set; }
+        // Results holds a list of every driver, race event, and event result available
+        // in their respective tables in the database
+        public IEnumerable<Driver> Drivers { get; set; }
 
-        public List<RaceEvent> RaceEvents { get; set; }
+        public IEnumerable<RaceEvent> RaceEvents { get; set; }
 
-        public List<Driver> Drivers { get; set; }
+        public IEnumerable<EventResult> EventResults { get; set; }
     }
 }

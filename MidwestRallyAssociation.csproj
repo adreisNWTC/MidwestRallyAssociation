@@ -195,6 +195,7 @@
     <Content Include="Content\bootstrap.min.css" />
     <Content Include="Content\bootstrap.rtl.css" />
     <Content Include="Content\bootstrap.rtl.min.css" />
+    <Content Include="Content\Images\Backgrounds\About\about-1.png" />
     <Content Include="Content\Images\Backgrounds\EventResults-bg.jpg" />
     <Content Include="Content\Images\Backgrounds\EventResults-bg.png" />
     <Content Include="Content\Images\Backgrounds\title-banner-events.png" />
@@ -210,6 +211,12 @@
     <Content Include="Content\Images\Locations\SnoDrift Trail Sprint\location.png" />
     <Content Include="Content\Images\logo-large.png" />
     <Content Include="Content\Images\logo-small.png" />
+    <Content Include="Content\Images\Nav\about.svg" />
+    <Content Include="Content\Images\Nav\documentation.svg" />
+    <Content Include="Content\Images\Nav\drivers.svg" />
+    <Content Include="Content\Images\Nav\event.svg" />
+    <Content Include="Content\Images\Nav\home.svg" />
+    <Content Include="Content\Images\Nav\results.svg" />
     <Content Include="Content\Images\snodrift1.jpg" />
     <Content Include="Content\Images\Tracks\SnoDrift Trail Sprint Forward\promo.png" />
     <Content Include="Content\Images\Tracks\SnoDrift Trail Sprint Reverse\promo.png" />

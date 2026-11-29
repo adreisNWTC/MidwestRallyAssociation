@@ -16,18 +16,18 @@ namespace MidwestRallyAssociation.Controllers
         // GET: RaceResults
         public ActionResult Index()
         {
+            // Create new Results Model object
             Results results = new Results();
 
-            List<EventResult> eventResults = db.EventResults.OrderBy(er => er.FinishingPosition == 0)
-                                                                                     .ThenBy(er => er.FinishingPosition).ToList();
+            // Gather Drivers, RaceEvents, and EventResults data sets from database to assign
+            // to the new Results model object. EventResults is ordered by FinishingPosition twice.
+            // First is to grab all racers who DNF'd first, then place the rest of the racers on top of them
+            results.Drivers = db.Drivers.ToList();
+            results.RaceEvents = db.RaceEvents.ToList();
+            results.EventResults = db.EventResults.OrderBy(er => er.FinishingPosition == 0)
+                                                                    .ThenBy(er => er.FinishingPosition).ToList();
 
-            List<RaceEvent> raceEvents = db.RaceEvents.ToList();
-            List<Driver> drivers = db.Drivers.ToList();
-
-            results.Drivers = drivers;
-            results.RaceEvents = raceEvents;
-            results.EventResults = eventResults;
-
+            // Return the new Results model to the RaceResults view
             return View("/Views/RaceResults/RaceResults.cshtml", results);
         }
     }

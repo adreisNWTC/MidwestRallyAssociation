@@ -15,14 +15,18 @@ namespace MidwestRallyAssociation.Controllers
 
         public ActionResult Index()
         {
+            // Create a new Index model
             Index model = new Index();
 
+            // Retrieves Drivers, Vehicles, RaceEvents, and EventResults datasets as a list to 
+            // attach to the model. The RaceEvents data set is ordered by the event date,
+            // in a descending order
             model.Drivers = db.Drivers.ToList();
             model.Vehicles = db.Vehicles.ToList();
-            model.Teams = db.Teams.ToList();
             model.RaceEvents = db.RaceEvents.OrderByDescending(re => re.Event_Date).ToList();
             model.EventResults = db.EventResults.ToList();
 
+            // Return the new Index model
             return View(model);
         }
 

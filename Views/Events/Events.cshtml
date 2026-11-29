@@ -27,6 +27,10 @@
                                 </tr>
                             </thead>
                             <tbody>
+
+                                <!-- Iterate through the RaceEvents Model list to print the event -->
+                                <!-- Season name, event name & date, and the event location name -->
+                                <!-- and surface type -->
                                 @foreach (RaceEvent re in Model.RaceEvents)
                                 {
                                     <tr>
@@ -45,6 +49,9 @@
                     </div>
                         
                     <div class="event-locations">
+
+                        <!-- Iterate through the RaceLocations Model list to generate a card for each -->
+                        <!-- race location available for an event -->
                         @foreach (RaceLocation raceLocation in Model.RaceLocations)
                         {
                             <div class="location-card" background-image="~/Content/Images/Locations/@raceLocation.Location_Name/location.png">

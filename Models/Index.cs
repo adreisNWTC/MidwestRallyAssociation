@@ -9,16 +9,14 @@ namespace MidwestRallyAssociation.Models
 {
     public class Index
     {
-        public List<Driver> Drivers;
+        // Index model holds a list of every driver, vehicle, race event, and event result
+        // available in their respective tables in the database
+        public IEnumerable<Driver> Drivers;
 
-        public List<Vehicle> Vehicles;
+        public IEnumerable<Vehicle> Vehicles;
 
-        public List<Team> Teams;
+        public IEnumerable<RaceEvent> RaceEvents;
 
-        public List<RaceEvent> RaceEvents;
-
-        public List<EventResult> EventResults;
-
-        public decimal Winnings;
+        public IEnumerable<EventResult> EventResults;
     }
 }
