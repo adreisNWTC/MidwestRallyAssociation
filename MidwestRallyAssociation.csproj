@@ -196,9 +196,17 @@
     <Content Include="Content\bootstrap.rtl.css" />
     <Content Include="Content\bootstrap.rtl.min.css" />
     <Content Include="Content\Images\Backgrounds\About\about-1.png" />
+    <Content Include="Content\Images\Backgrounds\About\about-2.png" />
+    <Content Include="Content\Images\Backgrounds\About\about-3.png" />
     <Content Include="Content\Images\Backgrounds\EventResults-bg.jpg" />
     <Content Include="Content\Images\Backgrounds\EventResults-bg.png" />
     <Content Include="Content\Images\Backgrounds\title-banner-events.png" />
+    <Content Include="Content\Images\Documentation\LangIcons\bootstrap.svg" />
+    <Content Include="Content\Images\Documentation\LangIcons\csharp.svg" />
+    <Content Include="Content\Images\Documentation\LangIcons\css3.svg" />
+    <Content Include="Content\Images\Documentation\LangIcons\efc.svg" />
+    <Content Include="Content\Images\Documentation\LangIcons\html5.svg" />
+    <Content Include="Content\Images\Documentation\LangIcons\sql.svg" />
     <Content Include="Content\Images\Documentation\MRA-ERD.png" />
     <Content Include="Content\Images\Documentation\MRA-LevelZeroDFD.png" />
     <Content Include="Content\Images\Drivers\Carter Petty\vehicle.png" />
@@ -251,6 +259,7 @@
       <DependentUpon>MRADatabase.edmx</DependentUpon>
     </Content>
     <Content Include="Content\Documentation\MRA-Database-Creation-Statements.zip" />
+    <None Include="Properties\PublishProfiles\site113658-WebDeploy.pubxml" />
     <None Include="Scripts\jquery-3.7.0.intellisense.js" />
     <Content Include="Scripts\jquery-3.7.0.js" />
     <Content Include="Scripts\jquery-3.7.0.min.js" />
