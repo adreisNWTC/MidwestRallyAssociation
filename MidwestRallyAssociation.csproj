@@ -229,9 +229,6 @@
     <Content Include="Content\Images\Tracks\SnoDrift Trail Sprint Forward\promo.png" />
     <Content Include="Content\Images\Tracks\SnoDrift Trail Sprint Reverse\promo.png" />
     <Content Include="Content\Images\Tracks\snow.png" />
-    <Content Include="Content\Images\Vehicles\2001 Honda Fit\car.png" />
-    <Content Include="Content\Images\Vehicles\2003 Ford Fiesta\car.png" />
-    <Content Include="Content\Images\Vehicles\2006 Volkswagen Golf\car.png" />
     <Content Include="favicon.ico" />
     <Content Include="Global.asax" />
     <Content Include="Content\Site.css" />
@@ -304,6 +301,7 @@
     <Folder Include="Content\Images\Drivers\Timothy Hoffman\" />
     <Folder Include="Content\Images\Drivers\Tommi Sainz\" />
     <Folder Include="Content\Images\Drivers\Tony Wallace\" />
+    <Folder Include="Content\Images\Vehicles\" />
     <Folder Include="Models\Database\" />
   </ItemGroup>
   <ItemGroup>
