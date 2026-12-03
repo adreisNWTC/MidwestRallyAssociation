@@ -17,7 +17,7 @@ There will be a green button in the center-top-right of the page that looks like
 
 Copy the link that shows up in the HTTPS tab under the Clone section. Use that link in your IDE to clone the repository.
 
-Note: If you are using Visual Studio, you can click the 'Launch with Visual Studio' option to open Visual Studio up to be prompted to clone the repository that way.
+**Note:** *If you are using Visual Studio, you can click the 'Launch with Visual Studio' option to open Visual Studio up to be prompted to clone the repository that way.*
 
 Select the desired destination for the repository, and after the cloning process is complete, you will be able to double-click the .sln file located near the root of the project file structure to open the project.
 
