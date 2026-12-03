@@ -54,7 +54,7 @@
                                 </div>
                                 <br />
                                 <div class="wins">
-                                    <p><b>Wins:</b></p>
+                                    <p><b>Wins</b></p>
                                     <ul class="wins-list">
 
                                         <!-- Iterates through the EventResults Model list, and then displays any event the driver has won, -->
@@ -70,7 +70,7 @@
                                             }
                                         }
                                     </ul>
-                                    <p><b>Top 5 Finish:</b></p>
+                                    <p><b>Top 5 Finishes</b></p>
                                     <ul class="top-five-finish-list">
 
                                         <!-- Iterates through the EventResults Model list to modify the FinishingPosition string -->
@@ -122,16 +122,49 @@
                     <!-- and a race report -->
                     @foreach (RaceEvent re in Model.RaceEvents)
                     {
-                        if (re.Event_Date < DateTime.Today)
+                        if (re.Event_Date < DateTime.Today && re.Event_Date >= Convert.ToDateTime("2026-10-01"))
                         {
                             <div class="news-info">
                                 <div class="news-desc">
-                                    <h7 class="news-card-title"><b>@re.Event_Date.ToString("d")</b></h7>
-                                    <p>@re.Event_Name - @re.RaceLocation.Location_Surface Stage</p>
-                                    <p>
-                                        <b>Race Report: </b>Lorem ipsum dolor sit amet consectetur adipisicing elit ab accusantium
-                                        aliquid architecto aspernatur.
-                                    </p>
+                                    <div class="news-card-content">
+                                        <div>
+                                            <h5 class="news-card-title"><b>@re.Event_Name</b></h5>
+                                            <p><b>Date:</b> @re.Event_Date.ToString("d")</p>
+                                            <p><b>Season:</b> @re.Season.Season_Name</p>
+                                            <p><b>Location:</b> @re.RaceLocation.Location_Name</p>
+                                        </div>
+                                        <img class="news-card-img" src="~/Content/Images/Locations/@re.RaceLocation.Location_Name/location.png" />
+                                    </div>
+                                    <hr />
+                                    <div class="news-card-subcontent">
+                                        <div>
+                                            <h6><b>Podium</b></h6>
+                                            @foreach (EventResult ev in Model.EventResults)
+                                            {
+                                                if (ev.Event_ID == re.Event_ID)
+                                                {
+                                                    if (ev.FinishingPosition > 0 && ev.FinishingPosition <= 3)
+                                                    {
+                                                        <p>@ev.FinishingPosition.ToString() -  @ev.Driver.Driver_First @ev.Driver.Driver_Last - @ev.Driver.Team.Team_Name</p>
+                                                    }
+                                                }
+                                            }
+                                        </div>
+                                        <div>
+                                            <h6><b>DNF</b></h6>
+                                            @foreach (EventResult ev in Model.EventResults)
+                                            {
+                                                if (ev.Event_ID == re.Event_ID)
+                                                {
+                                                    if (ev.FinishingPosition == 0)
+                                                    {
+                                                        <p>@ev.Driver.Driver_First @ev.Driver.Driver_Last - @ev.Driver.Team.Team_Name</p>
+                                                    }
+                                                }
+                                            }
+                                        </div>
+                                    </div>
+                                    
                                 </div>
                             </div>
                         }
@@ -164,6 +197,7 @@
                                 <div>
                                     <p><b>@re.Event_Name</b></p>
                                     <p>@re.RaceLocation.Location_Name</p>
+                                    <p>@re.RaceLocation.Location_Surface Stage </p>
                                     <p>@re.Event_Date.ToString("d") at @re.Event_Date.AddHours(15).ToString("t")</p>
                                 </div>
                             </div>

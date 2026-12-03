@@ -23,7 +23,7 @@ namespace MidwestRallyAssociation.Controllers
             // to the new Results model object. EventResults is ordered by FinishingPosition twice.
             // First is to grab all racers who DNF'd first, then place the rest of the racers on top of them
             results.Drivers = db.Drivers.ToList();
-            results.RaceEvents = db.RaceEvents.ToList();
+            results.RaceEvents = db.RaceEvents.OrderByDescending(re => re.Event_Date).ToList();
             results.EventResults = db.EventResults.OrderBy(er => er.FinishingPosition == 0)
                                                                     .ThenBy(er => er.FinishingPosition).ToList();
 

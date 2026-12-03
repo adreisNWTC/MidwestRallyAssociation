@@ -24,7 +24,8 @@ namespace MidwestRallyAssociation.Controllers
             model.Drivers = db.Drivers.ToList();
             model.Vehicles = db.Vehicles.ToList();
             model.RaceEvents = db.RaceEvents.OrderByDescending(re => re.Event_Date).ToList();
-            model.EventResults = db.EventResults.ToList();
+            model.EventResults = db.EventResults.OrderBy(er => er.FinishingPosition == 0)
+                                                                    .ThenBy(er => er.FinishingPosition).ToList();
 
             // Return the new Index model
             return View(model);

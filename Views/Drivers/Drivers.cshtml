@@ -59,7 +59,7 @@
 
                             <div class="driver-card-content">
                                 <p><b>@d.Driver_First @d.Driver_Last</b></p>
-
+                                <p><b>DOB:</b> @d.Driver_DOB.ToString("d")</p>
                                 <!-- Iterate through the Vehicles Model list to find a driver's vehicle, then display -->
                                 <!-- that vehicle's year, make, and model -->
                                 @foreach (Vehicle v in Model.Vehicles)
@@ -69,8 +69,11 @@
                                         <p><b>Vehicle:</b> @v.Vehicle_Year @v.Vehicle_Make @v.Vehicle_Model</p>
                                     }
                                 }
-                                <p><b>Team:</b> @d.Team.Team_Name</p>
-                                <p><b>DOB:</b> @d.Driver_DOB.ToString("d")</p>
+
+                                @if (d.Team_ID == 1){ <p class="team team-one"><b>Team:</b> @d.Team.Team_Name</p> }
+                                else if (d.Team_ID == 2) { <p class="team team-two"><b>Team:</b> @d.Team.Team_Name</p> }
+                                else if (d.Team_ID == 3) { <p class="team team-three"><b>Team:</b> @d.Team.Team_Name</p> }
+                                else { <p class="team team-four"><b>Team:</b> @d.Team.Team_Name</p> }
                             </div>
                         </div>
                     }

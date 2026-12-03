@@ -232,6 +232,10 @@
     <Content Include="favicon.ico" />
     <Content Include="Global.asax" />
     <Content Include="Content\Site.css" />
+    <Content Include="Models\Database\MRA_Database.mdf" />
+    <Content Include="Models\Database\MRA_Database_log.ldf">
+      <DependentUpon>MRA_Database.mdf</DependentUpon>
+    </Content>
     <Content Include="Models\EntityFramework\MRADatabase.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <DependentUpon>MRADatabase.edmx</DependentUpon>
@@ -302,7 +306,6 @@
     <Folder Include="Content\Images\Drivers\Tommi Sainz\" />
     <Folder Include="Content\Images\Drivers\Tony Wallace\" />
     <Folder Include="Content\Images\Vehicles\" />
-    <Folder Include="Models\Database\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\bootstrap.rtl.min.css.map" />
