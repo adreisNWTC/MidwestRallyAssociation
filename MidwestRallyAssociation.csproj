@@ -260,6 +260,7 @@
       <DependentUpon>MRADatabase.edmx</DependentUpon>
     </Content>
     <Content Include="Content\Documentation\MRA-Database-Creation-Statements.zip" />
+    <Content Include="Models\Database\MRA_Database.bak" />
     <None Include="Properties\PublishProfiles\site113658-WebDeploy.pubxml" />
     <None Include="Scripts\jquery-3.7.0.intellisense.js" />
     <Content Include="Scripts\jquery-3.7.0.js" />

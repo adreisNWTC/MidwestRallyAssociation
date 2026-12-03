@@ -145,7 +145,7 @@
                                                 {
                                                     if (ev.FinishingPosition > 0 && ev.FinishingPosition <= 3)
                                                     {
-                                                        <p>@ev.FinishingPosition.ToString() -  @ev.Driver.Driver_First @ev.Driver.Driver_Last - @ev.Driver.Team.Team_Name</p>
+                                                        <p>@ev.FinishingPosition.ToString() - <b>@ev.Driver.Driver_First @ev.Driver.Driver_Last</b> - @ev.Driver.Team.Team_Name</p>
                                                     }
                                                 }
                                             }
@@ -158,7 +158,7 @@
                                                 {
                                                     if (ev.FinishingPosition == 0)
                                                     {
-                                                        <p>@ev.Driver.Driver_First @ev.Driver.Driver_Last - @ev.Driver.Team.Team_Name</p>
+                                                        <p><b>@ev.Driver.Driver_First @ev.Driver.Driver_Last</b> - @ev.Driver.Team.Team_Name</p>
                                                     }
                                                 }
                                             }

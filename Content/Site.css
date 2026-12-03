@@ -203,6 +203,12 @@ code {
         background-color: transparent;
     }
 
+    .section-drivers {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+
     .index-section-link {
         display: flex;
         justify-content: center;
@@ -222,7 +228,7 @@ code {
     }
 
     .section-home > div > a > h5 {
-        padding: 12px;
+        padding: 12px 0px 12px 0px;
         background-color: transparent;
         width: 100%;
         margin-bottom: 0;
@@ -271,10 +277,18 @@ code {
     }
 
     .filtering {
-        background: black;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background: transparent;
+        border-bottom: 2px solid black;
+        margin-bottom: 1rem;
+        width: 100%;
+        justify-content: center;
     }
 
     .search-filter-title {
+        width: 100%;
         color: white;
     }
 
@@ -286,6 +300,7 @@ code {
         padding: 16px;
         color: white;
         width: 100%;
+        max-width: 500px;
         gap: 16px;
     }
 
@@ -302,9 +317,13 @@ code {
     }
 
     .filter-button {
+        border: 1px solid lightslategray;
+        border-radius: 8px;
+        color: white;
         padding: 4px;
         margin-top: 16px;
         width: 100%;
+        background: linear-gradient(360deg, darkblue, darkblue, darkblue, lightslategray);
     }
 
     .news {
@@ -1070,7 +1089,6 @@ code {
     }
 
     .section-home > div > a > h5 {
-        padding: 16px;
         text-align: left;
     }
 
@@ -1089,7 +1107,6 @@ code {
         width: 100%;
         align-items: center;
         background-color: transparent;
-        padding-left: 8px;
     }
 
     .featured-driver {
@@ -1191,6 +1208,7 @@ code {
         flex-wrap: wrap;
         justify-content: center;
         gap: 8px;
+        width: 100%;
     }
 
     .event-card {
@@ -1216,12 +1234,13 @@ code {
         flex-direction: column;
         align-items: center;
         width: 100%;
-        gap: 1.25rem;
+        gap: 1rem;
     }
 
     .news-info {
         display: flex;
-        padding-bottom: 12px;
+        padding: 12px 8px 12px 8px;
+        margin-right: 8px;
         width: 100%;
         border-radius: 8px;
         background-color: white;
@@ -1256,14 +1275,15 @@ code {
     .filtering {
         display: flex;
         flex-direction: column;
+        align-items: start;
         padding: 8px 0 8px 0;
-        background-color: rgb(20, 71, 138);
         height: max-content;
-        border-bottom: 2px solid black;
-        border-right: 2px solid black;
+        border: 2px solid black;
     }
 
     .search-filter-title {
+        text-align: left;
+        width: 100%;
         color: white;
     }
 
@@ -1271,8 +1291,12 @@ code {
         color: white;
     }
 
+    .filter-form > div {
+        text-align: left;
+        justify-content: left;
+    }
+
     .filter-button {
-        border: 2px solid white;
         border-radius: 8px;
     }
 
@@ -1438,6 +1462,10 @@ code {
 
     .docs-title {
         border-image: linear-gradient(to right, white, transparent) 1;
+    }
+
+    .access-options-list {
+        padding-top: 16px;
     }
 
     .docs-tech-features {
