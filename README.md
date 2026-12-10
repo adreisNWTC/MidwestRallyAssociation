@@ -25,7 +25,9 @@ The main project goal is to create a website using ASP.NET that pulls data from 
 Once the page has loaded, there will be a green button in the center-top-right of the page that says 'Code'.
 Click that button to open a dropdown menu. 
 
-Copy the link that shows up in the HTTPS tab under the Clone section. Use that link in your IDE to clone the repository.
+Copy the link that shows up in the HTTPS tab under the Clone section. 
+
+Open Visual Studio. Click 'Clone a Repository'. Use the copied link in the 'Repository location' text box.
 
 **Note:** 
 *Alternatively, in the same drop down menu, you can click the 'Launch with Visual Studio' option to open Visual Studio up to be 
@@ -39,4 +41,5 @@ After that process is complete, right click on the project again and click 'Rebu
 Both of these processes should only take 5 to 10 seconds at most to complete.
 
 Once both processes are complete, you can either press F5 or hit the solid green arrow at the top to start the application. 
+
 The initial start-up process may take a minute or two to finish, but once everything is complete, the website will be operational!
