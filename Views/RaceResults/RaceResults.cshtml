@@ -1,0 +1,91 @@
+﻿@using MidwestRallyAssociation.Models;
+@using MidwestRallyAssociation.Models.EntityFramework;
+@model Results
+
+
+@{
+    ViewBag.Title = "Race Results";
+}
+
+<div class="race-wrapper">
+    <div class="race-title-index">
+        <h3 class="race-title">Race Results</h3>
+    </div>
+
+    <div class="race-results-container">
+        @foreach (RaceEvent raceEvent in Model.RaceEvents)
+        {
+            if (raceEvent.Event_Date < DateTime.Today)
+            {
+                <div class="race-result">
+                    <a 
+                        class="race-link"
+                        data-bs-toggle="collapse"
+                        href="#raceResultCard-@raceEvent.Event_ID"
+                        role="button" 
+                        aria-expanded="true"
+                        aria-controls="raceResultCard-@raceEvent.Event_ID">
+                        
+                        @raceEvent.Event_Name<br />
+                        @raceEvent.Event_Date.ToString("d")
+                    </a>
+
+                    <div class="race-result-card collapse" id="raceResultCard-@raceEvent.Event_ID">
+
+                        <div class="headers">
+                            <p>Driver</p>
+                            <p>Team</p>
+                            <p>Pos</p>
+                            <p>Winnings</p>
+                        </div>
+
+                        @foreach (EventResult eventResult in Model.EventResults)
+                        {
+                            if (eventResult.Event_ID == raceEvent.Event_ID)
+                            {
+                                <div class="race-result-card-content">
+
+                                    <!-- Bold the text of the event winner -->
+                                    @if (eventResult.FinishingPosition == 1)
+                                    {
+                                        <p><b>@eventResult.Driver.Driver_First @eventResult.Driver.Driver_Last</b></p>
+                                    }
+                                    else
+                                    {
+                                        <p>@eventResult.Driver.Driver_First @eventResult.Driver.Driver_Last</p>
+                                    }
+
+                                    <!-- Display Driver Team_Name -->
+                                    <p>@eventResult.Driver.Team.Team_Name</p>
+
+                                    <!-- If the driver's finishing position greater than zero, display number position -->
+                                    <!-- Otherwise, display DNF instead of 0 -->
+                                    @if (eventResult.FinishingPosition > 0)
+                                    {
+
+                                        <p>@eventResult.FinishingPosition</p>
+                                    }
+                                    else
+                                    {
+                                        <p>DNF</p>
+                                    }
+
+                                    <!-- Display the formatted Winnings value if Winnings is greater than 0 -->
+                                    <!-- Otherwise, display "-" instead of 0 -->
+                                    @if (eventResult.Winnings > 0)
+                                    {
+                                        <p>$@eventResult.Winnings.Value.ToString("0")</p>
+                                    }
+                                    else
+                                    {
+                                        <p>-</p>
+                                    }
+                                </div>
+                            }
+                        }
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>

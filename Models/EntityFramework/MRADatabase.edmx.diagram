@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="e53e577ed9d542aab03933d37cbd654a" Name="Diagram1">
+        <EntityTypeShape EntityType="mraMaster_EFModel.Driver" Width="1.5" PointX="3" PointY="9" IsExpanded="true" />
+        <EntityTypeShape EntityType="mraMaster_EFModel.EventResult" Width="1.5" PointX="5.25" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="mraMaster_EFModel.RaceEvent" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="mraMaster_EFModel.RaceLocation" Width="1.5" PointX="0.75" PointY="1.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="mraMaster_EFModel.Season" Width="1.5" PointX="0.75" PointY="5.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="mraMaster_EFModel.Team" Width="1.5" PointX="0.75" PointY="9.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="mraMaster_EFModel.Vehicle" Width="1.5" PointX="5.25" PointY="9.125" IsExpanded="true" />
+        <AssociationConnector Association="mraMaster_EFModel.FK_Driver_Team" ManuallyRouted="false" />
+        <AssociationConnector Association="mraMaster_EFModel.FK_EventResult_Driver" ManuallyRouted="false" />
+        <AssociationConnector Association="mraMaster_EFModel.FK_Vehicle_Driver" ManuallyRouted="false" />
+        <AssociationConnector Association="mraMaster_EFModel.FK_EventResult_RaceEvent" ManuallyRouted="false" />
+        <AssociationConnector Association="mraMaster_EFModel.FK_RaceEvent_RaceLocation" ManuallyRouted="false" />
+        <AssociationConnector Association="mraMaster_EFModel.FK_RaceEvent_Season" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -1,0 +1,153 @@
+﻿
+@{
+    ViewBag.Title = "Documentation";
+}
+
+<div class="documentation">
+    <div class="race-title-index">
+        <h2 class="race-title">Documentation</h2>
+    </div>
+
+    <div class="documentation-wrapper">
+        <div class="docs-section-one">
+            
+            <div>
+                <div>
+                    <h4 class="docs-title">Project Overview</h4>
+                    <p>This project is a representation of a website for a fictional racing organization called Midwest Rally Association.</p><br />
+                    <p>This website provides visitors with racing data about drivers, teams, vehicles, events, and event results.</p><br />
+                    <p>The application is an ASP.NET website with a SQL Server database file as the backend.</p>
+                </div>
+                <div>
+                    <h4 class="docs-title">Project Purpose</h4>
+                    <p>The purpose of this project is to demonstrate the skills I have gained in the Software Development program at Northeast Wisconsin Technical College.</p><br />
+                    <p>These skills include:</p><br />
+                    <ul class="docs-skills-list">
+                        <li>Mobile-first design</li>
+                        <li>Ensuring web accessibility</li>
+                        <li>Database design and integration</li>
+                        <li>Displaying data using MVC, Entity Framework, and LINQ</li>
+                    </ul>
+                    <p>The main project goal is to create a website using ASP.NET that pulls data from a SQL Server database using Entity Framework 6.</p><br />
+                </div>
+                <div>
+                    <h4 class="docs-title">Installation</h4>
+                    <p>
+                        There is a GitHub repository with the project files available for cloning!
+                    </p><br />
+                    <p>
+                        The link to access the repository is located in the Resources section.
+                    </p><br />
+                    <p>
+                        To clone the repository, it is recommended that you have an IDE that can automate the cloning the process.
+                        The best and easiest one to use for this project is Visual Studio 2022 or newer, in my opinion.
+                    </p><br />
+                    <p>
+                        <b>Note:</b> Most modern IDEs will have the ability to clone a repository. If you aren't using Visual Studio,
+                        it is recommended to research the steps on how to clone a repository for your desired IDE.
+                    </p><br />
+
+                    <h5 class="docs-title"><i>Using the GitHub Repository</i></h5>
+                    <p>
+                        <i>The following instructions are for Visual Studio 2022 or newer.</i>
+                    </p><br />
+                    <p>
+                        Click the link under 'GitHub Repository' in the resources section. You will be brought to the GitHub repository page for this project.
+                    </p><br />
+                    <p>
+                        Once the page has loaded, there will be a green button in the center-top-right of the page that says 'Code'.
+                        Click that button to open a dropdown menu. 
+                    </p><br />
+                    <p>
+                        Copy the link that shows up in the HTTPS tab under the Clone section. Use that link in your IDE to clone the repository.
+                    </p><br />
+                    <p>
+                        <b>Note:</b> Alternatively, in the same drop down menu, you can click the 'Launch with Visual Studio' option 
+                        to open Visual Studio up to be prompted to start the cloning process that way.
+                    </p><br />
+                    <p>
+                        Select the desired destination for the repository, and after the cloning process is complete, you will be able to double-click 
+                        the <code>.slnx</code> file located near the root of the project file structure to open the project.
+                    </p><br />
+                    <p>
+                        Once the project is open, right click on the project <b>('MidwestRallyAssociation')</b> in the Solution Explorer on the right and click 'Clean'. 
+                        After that process is complete, right click on the project again and click 'Rebuild'. Both of these processes should only take 5 to 10
+                        seconds at most to complete.
+                    </p><br />
+                    <p>
+                        Once both processes are complete, you can either press F5 or hit the solid green arrow at the top to start the application. The initial
+                        start-up process may take a minute or two to finish, but once everything is complete, the website will be operational!
+                    </p>
+                </div>
+            </div>
+            
+
+            <div class="docs-tech-features">
+                <div>
+                    <h4 class="docs-title">Technologies Used</h4>
+                    <ul class="techs-used-list">
+                        <li class="techs-used-list-item">
+                            <img src="~/Content/Images/Documentation/LangIcons/csharp.svg" alt="C Sharp Icon"/>
+                            C#/.NET Framework/LINQ
+                        </li>
+                        <li class="techs-used-list-item">
+                            <img src="~/Content/Images/Documentation/LangIcons/efc.svg" alt="Entity Framework Core 6 Icon"/>
+                            Entity Framework 6
+                        </li>
+                        <li class="techs-used-list-item">
+                            <img src="~/Content/Images/Documentation/LangIcons/sql.svg" alt="SQL Icon"/>    
+                            SQL Server
+                        </li>
+                        <li class="techs-used-list-item">
+                            <img src="~/Content/Images/Documentation/LangIcons/html5.svg" alt="HTML 5 Icon"/>
+                            HTML5
+                        </li>
+                        <li class="techs-used-list-item">
+                            <img src="~/Content/Images/Documentation/LangIcons/css3.svg" alt="CSS 3 Icon"/>
+                            CSS3
+                        </li>
+                        <li class="techs-used-list-item">
+                            <img src="~/Content/Images/Documentation/LangIcons/bootstrap.svg" alt="Bootstrap 5 Icon"/>
+                            Bootstrap 5
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="docs-title">Application Features</h4>
+                    <ul class="features-list">
+                        <li>Retrieve database records from SQL database</li>
+                        <li>Display driver, vehicle, team, event, and event result information</li>
+                        <li>Filter drivers by team and vehicle make</li>
+                        <li>Display featured drivers, news, and upcoming events</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div>
+                <div class="resources">
+                    <h4 class="docs-title">Resources</h4>
+
+                    <h6>GitHub Repository</h6>
+                    <a href="https://github.com/adreisNWTC/MidwestRallyAssociation">Repository</a>
+                    <br /><br />
+
+                    <h6>SQL Table Creation Statements</h6>
+                    <a href="~/Content/Documentation/MRA-Database-Creation-Statements.zip" download="MRA-Database-Creation-Statements.zip">
+                        Table Creation
+                    </a>
+                    <br /><br />
+
+                    <h6>Entity Relationship Diagram</h6>
+                    <a href="~/Content/Images/Documentation/MRA-ERD.png">
+                        <img src="~/Content/Images/Documentation/MRA-ERD.png" alt="MRA Entity Relationship Diagram"/>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <br />
+
+        
+        
+    </div>
+</div>

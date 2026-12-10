@@ -1,0 +1,68 @@
+﻿@using MidwestRallyAssociation.Models;
+@using MidwestRallyAssociation.Models.EntityFramework;
+@model EventsLocations
+
+@{
+    ViewBag.Title = "Events";
+}
+
+<main class="body-main">
+    <div class="main-event-container">
+        <section class="section-events">
+            <div class="events">
+                <div class="race-title-index">
+                    <h3 class="race-title">Events</h3>
+                </div>
+                    
+                <div class="event-content">
+                    <table class="event-table">
+                        <thead>
+                            <tr>
+                                <td class="table-column">Season</td>
+                                <td class="table-column">Date</td>
+                                <td class="table-column">Name</td>
+                                <td class="table-column">Location</td>
+                                <td class="table-column">Surface</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                        <!-- Iterate through the RaceEvents Model list to print the event -->
+                        <!-- Season name, event name & date, and the event location name -->
+                        <!-- and surface type -->
+                        @foreach (RaceEvent re in Model.RaceEvents)
+                        {
+                            <tr>
+                                <td class="table-row">@re.Season.Season_Name</td>
+                                <td class="table-row">@re.Event_Date.ToString("d")</td>
+                                <td class="table-row">@re.Event_Name</td>
+                                <td class="table-row">@re.RaceLocation.Location_Name</td>
+                                <td class="table-row">@re.RaceLocation.Location_Surface</td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+                <div class="race-title-index">
+                    <h3 class="race-title">Locations</h3>
+                </div>
+                        
+                <div class="event-locations">
+
+                    <!-- Iterate through the RaceLocations Model list to generate a card for each -->
+                    <!-- race location available for an event -->
+                    @foreach (RaceLocation raceLocation in Model.RaceLocations)
+                    {
+                        <div class="location-card" background-image="~/Content/Images/Locations/@raceLocation.Location_Name/location.png">
+                            <a href="~/Content/Images/Locations/@raceLocation.Location_Name/location.png">
+                                <img src="~/Content/Images/Locations/@raceLocation.Location_Name/location.png" alt="@raceLocation.Location_Name Photo" />
+                            </a>
+                            <p>@raceLocation.Location_Name - @raceLocation.Location_State</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+

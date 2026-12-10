@@ -1,0 +1,87 @@
+﻿@using MidwestRallyAssociation.Models
+@using MidwestRallyAssociation.Models.EntityFramework
+@model DriverVehicle
+
+@{
+    ViewBag.Title = "Drivers";
+}
+
+<main class="body-main">
+    <div class="main-container">
+        
+        <div class="race-title-index">
+            <h3 class="race-title">Drivers</h3>
+        </div>
+        
+        <section class="section-drivers">
+            <div class="filtering">
+                
+                <h3 class="search-filter-title">Filter</h3>
+
+                <!-- Create form to hold drop down fields and button that communicate with the Model -->
+                @using (Html.BeginForm("Index", "Drivers", FormMethod.Get))
+                {
+                    <div class="filter-form">
+                        <div>
+                            <p>Team</p>
+                            <p>@Html.DropDownListFor(a => a.TeamSelected, Model.AllTeams, "Please select a team")</p>
+                        </div>
+                        
+                        <div>
+                            <p>Vehicle Make</p>
+                            <p>@Html.DropDownListFor(t => t.VehicleMakeSelected, Model.AllVehicleMakes, "Please select a vehicle make")</p>
+                        </div>
+
+                        <input class="filter-button" type="submit" value="Filter" />
+                    </div>
+                }
+            </div>
+
+            <div class="driver-list">
+                <div class="card-grid">
+
+                    <!-- Iterate through the Drivers Model list to create a new card for each driver. -->
+                    <!-- Driver Card - Image, Name, Team, DOB (Date of Birth) -->
+                    @foreach (Driver d in Model.Drivers)
+                    {
+                        <div class="driver-card">
+
+                            <!-- Iterate through the Vehicles Model list to find the each driver's vehicle -->
+                            @foreach (Vehicle v in Model.Vehicles)
+                            {
+                                if (d.Driver_ID == v.Driver_ID)
+                                {
+                                    <a href="~/Content/Images/Drivers/@d.Driver_First @d.Driver_Last/vehicle.png" data-toggle="lightbox">
+                                        <img src="~/Content/Images/Drivers/@d.Driver_First @d.Driver_Last/vehicle.png" width="195" height="146" alt="@d.Driver_First @d.Driver_Last Vehicle" />
+                                    </a>
+                                }
+                            }
+
+                            <div class="driver-card-content">
+
+                                <p class="driver-name"><b>@d.Driver_First @d.Driver_Last</b></p>
+                                <p><b>DOB:</b> @d.Driver_DOB.ToString("d")</p>
+
+                                <!-- Iterate through the Vehicles Model list to find a driver's vehicle, then display -->
+                                <!-- that vehicle's year, make, and model -->
+                                @foreach (Vehicle v in Model.Vehicles)
+                                {
+                                    if (v.Driver_ID == d.Driver_ID)
+                                    {
+                                        <p><b>Vehicle:</b> @v.Vehicle_Year @v.Vehicle_Make @v.Vehicle_Model</p>
+                                    }
+                                }
+
+                                @if (d.Team_ID == 1){ <p class="team team-one"><b>Team:</b> @d.Team.Team_Name</p> }
+                                else if (d.Team_ID == 2) { <p class="team team-two"><b>Team:</b> @d.Team.Team_Name</p> }
+                                else if (d.Team_ID == 3) { <p class="team team-three"><b>Team:</b> @d.Team.Team_Name</p> }
+                                else { <p class="team team-four"><b>Team:</b> @d.Team.Team_Name</p> }
+
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </section>
+    </div>
+</main>

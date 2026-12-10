@@ -1,0 +1,474 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="mraMaster_EFModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Driver">
+          <Key>
+            <PropertyRef Name="Driver_ID" />
+          </Key>
+          <Property Name="Driver_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Driver_First" Type="varchar" MaxLength="25" Nullable="false" />
+          <Property Name="Driver_Last" Type="varchar" MaxLength="25" Nullable="false" />
+          <Property Name="Driver_DOB" Type="date" Nullable="false" />
+          <Property Name="Team_ID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="EventResult">
+          <Key>
+            <PropertyRef Name="EventResult_ID" />
+          </Key>
+          <Property Name="EventResult_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Event_ID" Type="int" Nullable="false" />
+          <Property Name="Driver_ID" Type="int" Nullable="false" />
+          <Property Name="FinishingPosition" Type="int" Nullable="false" />
+          <Property Name="Winnings" Type="decimal" Precision="10" Scale="2" />
+        </EntityType>
+        <EntityType Name="RaceEvent">
+          <Key>
+            <PropertyRef Name="Event_ID" />
+          </Key>
+          <Property Name="Event_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Season_ID" Type="int" Nullable="false" />
+          <Property Name="Location_ID" Type="int" Nullable="false" />
+          <Property Name="Event_Name" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Event_Date" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="RaceLocation">
+          <Key>
+            <PropertyRef Name="Location_ID" />
+          </Key>
+          <Property Name="Location_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Location_Name" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Location_Owner" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Location_State" Type="varchar" MaxLength="2" Nullable="false" />
+          <Property Name="Location_Surface" Type="varchar" MaxLength="25" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Season">
+          <Key>
+            <PropertyRef Name="Season_ID" />
+          </Key>
+          <Property Name="Season_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Season_Name" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Season_StartDate" Type="date" Nullable="false" />
+          <Property Name="Season_EndDate" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Team">
+          <Key>
+            <PropertyRef Name="Team_ID" />
+          </Key>
+          <Property Name="Team_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Team_Name" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Team_Address" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Team_Description" Type="varchar" MaxLength="250" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Vehicle">
+          <Key>
+            <PropertyRef Name="Vehicle_ID" />
+          </Key>
+          <Property Name="Vehicle_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Driver_ID" Type="int" />
+          <Property Name="Vehicle_Make" Type="varchar" MaxLength="25" Nullable="false" />
+          <Property Name="Vehicle_Model" Type="varchar" MaxLength="25" Nullable="false" />
+          <Property Name="Vehicle_Year" Type="int" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_Driver_Team">
+          <End Role="Team" Type="Self.Team" Multiplicity="1" />
+          <End Role="Driver" Type="Self.Driver" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Team">
+              <PropertyRef Name="Team_ID" />
+            </Principal>
+            <Dependent Role="Driver">
+              <PropertyRef Name="Team_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_EventResult_Driver">
+          <End Role="Driver" Type="Self.Driver" Multiplicity="1" />
+          <End Role="EventResult" Type="Self.EventResult" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Driver">
+              <PropertyRef Name="Driver_ID" />
+            </Principal>
+            <Dependent Role="EventResult">
+              <PropertyRef Name="Driver_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_EventResult_RaceEvent">
+          <End Role="RaceEvent" Type="Self.RaceEvent" Multiplicity="1" />
+          <End Role="EventResult" Type="Self.EventResult" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RaceEvent">
+              <PropertyRef Name="Event_ID" />
+            </Principal>
+            <Dependent Role="EventResult">
+              <PropertyRef Name="Event_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RaceEvent_RaceLocation">
+          <End Role="RaceLocation" Type="Self.RaceLocation" Multiplicity="1" />
+          <End Role="RaceEvent" Type="Self.RaceEvent" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RaceLocation">
+              <PropertyRef Name="Location_ID" />
+            </Principal>
+            <Dependent Role="RaceEvent">
+              <PropertyRef Name="Location_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RaceEvent_Season">
+          <End Role="Season" Type="Self.Season" Multiplicity="1" />
+          <End Role="RaceEvent" Type="Self.RaceEvent" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Season">
+              <PropertyRef Name="Season_ID" />
+            </Principal>
+            <Dependent Role="RaceEvent">
+              <PropertyRef Name="Season_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Vehicle_Driver">
+          <End Role="Driver" Type="Self.Driver" Multiplicity="0..1" />
+          <End Role="Vehicle" Type="Self.Vehicle" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Driver">
+              <PropertyRef Name="Driver_ID" />
+            </Principal>
+            <Dependent Role="Vehicle">
+              <PropertyRef Name="Driver_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="mraMaster_EFModelStoreContainer">
+          <EntitySet Name="Driver" EntityType="Self.Driver" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="EventResult" EntityType="Self.EventResult" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="RaceEvent" EntityType="Self.RaceEvent" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="RaceLocation" EntityType="Self.RaceLocation" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Season" EntityType="Self.Season" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Team" EntityType="Self.Team" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Vehicle" EntityType="Self.Vehicle" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Driver_Team" Association="Self.FK_Driver_Team">
+            <End Role="Team" EntitySet="Team" />
+            <End Role="Driver" EntitySet="Driver" />
+          </AssociationSet>
+          <AssociationSet Name="FK_EventResult_Driver" Association="Self.FK_EventResult_Driver">
+            <End Role="Driver" EntitySet="Driver" />
+            <End Role="EventResult" EntitySet="EventResult" />
+          </AssociationSet>
+          <AssociationSet Name="FK_EventResult_RaceEvent" Association="Self.FK_EventResult_RaceEvent">
+            <End Role="RaceEvent" EntitySet="RaceEvent" />
+            <End Role="EventResult" EntitySet="EventResult" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RaceEvent_RaceLocation" Association="Self.FK_RaceEvent_RaceLocation">
+            <End Role="RaceLocation" EntitySet="RaceLocation" />
+            <End Role="RaceEvent" EntitySet="RaceEvent" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RaceEvent_Season" Association="Self.FK_RaceEvent_Season">
+            <End Role="Season" EntitySet="Season" />
+            <End Role="RaceEvent" EntitySet="RaceEvent" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Vehicle_Driver" Association="Self.FK_Vehicle_Driver">
+            <End Role="Driver" EntitySet="Driver" />
+            <End Role="Vehicle" EntitySet="Vehicle" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="mraMaster_EFModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Driver">
+          <Key>
+            <PropertyRef Name="Driver_ID" />
+          </Key>
+          <Property Name="Driver_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Driver_First" Type="String" MaxLength="25" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Driver_Last" Type="String" MaxLength="25" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Driver_DOB" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Team_ID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Team" Relationship="Self.FK_Driver_Team" FromRole="Driver" ToRole="Team" />
+          <NavigationProperty Name="EventResults" Relationship="Self.FK_EventResult_Driver" FromRole="Driver" ToRole="EventResult" />
+          <NavigationProperty Name="Vehicles" Relationship="Self.FK_Vehicle_Driver" FromRole="Driver" ToRole="Vehicle" />
+        </EntityType>
+        <EntityType Name="EventResult">
+          <Key>
+            <PropertyRef Name="EventResult_ID" />
+          </Key>
+          <Property Name="EventResult_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Event_ID" Type="Int32" Nullable="false" />
+          <Property Name="Driver_ID" Type="Int32" Nullable="false" />
+          <Property Name="FinishingPosition" Type="Int32" Nullable="false" />
+          <Property Name="Winnings" Type="Decimal" Precision="10" Scale="2" />
+          <NavigationProperty Name="Driver" Relationship="Self.FK_EventResult_Driver" FromRole="EventResult" ToRole="Driver" />
+          <NavigationProperty Name="RaceEvent" Relationship="Self.FK_EventResult_RaceEvent" FromRole="EventResult" ToRole="RaceEvent" />
+        </EntityType>
+        <EntityType Name="RaceEvent">
+          <Key>
+            <PropertyRef Name="Event_ID" />
+          </Key>
+          <Property Name="Event_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Season_ID" Type="Int32" Nullable="false" />
+          <Property Name="Location_ID" Type="Int32" Nullable="false" />
+          <Property Name="Event_Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Event_Date" Type="DateTime" Nullable="false" Precision="0" />
+          <NavigationProperty Name="EventResults" Relationship="Self.FK_EventResult_RaceEvent" FromRole="RaceEvent" ToRole="EventResult" />
+          <NavigationProperty Name="RaceLocation" Relationship="Self.FK_RaceEvent_RaceLocation" FromRole="RaceEvent" ToRole="RaceLocation" />
+          <NavigationProperty Name="Season" Relationship="Self.FK_RaceEvent_Season" FromRole="RaceEvent" ToRole="Season" />
+        </EntityType>
+        <EntityType Name="RaceLocation">
+          <Key>
+            <PropertyRef Name="Location_ID" />
+          </Key>
+          <Property Name="Location_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Location_Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Location_Owner" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Location_State" Type="String" MaxLength="2" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Location_Surface" Type="String" MaxLength="25" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="RaceEvents" Relationship="Self.FK_RaceEvent_RaceLocation" FromRole="RaceLocation" ToRole="RaceEvent" />
+        </EntityType>
+        <EntityType Name="Season">
+          <Key>
+            <PropertyRef Name="Season_ID" />
+          </Key>
+          <Property Name="Season_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Season_Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Season_StartDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Season_EndDate" Type="DateTime" Nullable="false" Precision="0" />
+          <NavigationProperty Name="RaceEvents" Relationship="Self.FK_RaceEvent_Season" FromRole="Season" ToRole="RaceEvent" />
+        </EntityType>
+        <EntityType Name="Team">
+          <Key>
+            <PropertyRef Name="Team_ID" />
+          </Key>
+          <Property Name="Team_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Team_Name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Team_Address" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Team_Description" Type="String" MaxLength="250" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="Drivers" Relationship="Self.FK_Driver_Team" FromRole="Team" ToRole="Driver" />
+        </EntityType>
+        <EntityType Name="Vehicle">
+          <Key>
+            <PropertyRef Name="Vehicle_ID" />
+          </Key>
+          <Property Name="Vehicle_ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Driver_ID" Type="Int32" />
+          <Property Name="Vehicle_Make" Type="String" MaxLength="25" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Vehicle_Model" Type="String" MaxLength="25" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Vehicle_Year" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Driver" Relationship="Self.FK_Vehicle_Driver" FromRole="Vehicle" ToRole="Driver" />
+        </EntityType>
+        <Association Name="FK_Driver_Team">
+          <End Role="Team" Type="Self.Team" Multiplicity="1" />
+          <End Role="Driver" Type="Self.Driver" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Team">
+              <PropertyRef Name="Team_ID" />
+            </Principal>
+            <Dependent Role="Driver">
+              <PropertyRef Name="Team_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_EventResult_Driver">
+          <End Role="Driver" Type="Self.Driver" Multiplicity="1" />
+          <End Role="EventResult" Type="Self.EventResult" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Driver">
+              <PropertyRef Name="Driver_ID" />
+            </Principal>
+            <Dependent Role="EventResult">
+              <PropertyRef Name="Driver_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Vehicle_Driver">
+          <End Role="Driver" Type="Self.Driver" Multiplicity="0..1" />
+          <End Role="Vehicle" Type="Self.Vehicle" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Driver">
+              <PropertyRef Name="Driver_ID" />
+            </Principal>
+            <Dependent Role="Vehicle">
+              <PropertyRef Name="Driver_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_EventResult_RaceEvent">
+          <End Role="RaceEvent" Type="Self.RaceEvent" Multiplicity="1" />
+          <End Role="EventResult" Type="Self.EventResult" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RaceEvent">
+              <PropertyRef Name="Event_ID" />
+            </Principal>
+            <Dependent Role="EventResult">
+              <PropertyRef Name="Event_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RaceEvent_RaceLocation">
+          <End Role="RaceLocation" Type="Self.RaceLocation" Multiplicity="1" />
+          <End Role="RaceEvent" Type="Self.RaceEvent" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RaceLocation">
+              <PropertyRef Name="Location_ID" />
+            </Principal>
+            <Dependent Role="RaceEvent">
+              <PropertyRef Name="Location_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RaceEvent_Season">
+          <End Role="Season" Type="Self.Season" Multiplicity="1" />
+          <End Role="RaceEvent" Type="Self.RaceEvent" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Season">
+              <PropertyRef Name="Season_ID" />
+            </Principal>
+            <Dependent Role="RaceEvent">
+              <PropertyRef Name="Season_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="MRADatabaseEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Drivers" EntityType="Self.Driver" />
+          <EntitySet Name="EventResults" EntityType="Self.EventResult" />
+          <EntitySet Name="RaceEvents" EntityType="Self.RaceEvent" />
+          <EntitySet Name="RaceLocations" EntityType="Self.RaceLocation" />
+          <EntitySet Name="Seasons" EntityType="Self.Season" />
+          <EntitySet Name="Teams" EntityType="Self.Team" />
+          <EntitySet Name="Vehicles" EntityType="Self.Vehicle" />
+          <AssociationSet Name="FK_Driver_Team" Association="Self.FK_Driver_Team">
+            <End Role="Team" EntitySet="Teams" />
+            <End Role="Driver" EntitySet="Drivers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_EventResult_Driver" Association="Self.FK_EventResult_Driver">
+            <End Role="Driver" EntitySet="Drivers" />
+            <End Role="EventResult" EntitySet="EventResults" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Vehicle_Driver" Association="Self.FK_Vehicle_Driver">
+            <End Role="Driver" EntitySet="Drivers" />
+            <End Role="Vehicle" EntitySet="Vehicles" />
+          </AssociationSet>
+          <AssociationSet Name="FK_EventResult_RaceEvent" Association="Self.FK_EventResult_RaceEvent">
+            <End Role="RaceEvent" EntitySet="RaceEvents" />
+            <End Role="EventResult" EntitySet="EventResults" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RaceEvent_RaceLocation" Association="Self.FK_RaceEvent_RaceLocation">
+            <End Role="RaceLocation" EntitySet="RaceLocations" />
+            <End Role="RaceEvent" EntitySet="RaceEvents" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RaceEvent_Season" Association="Self.FK_RaceEvent_Season">
+            <End Role="Season" EntitySet="Seasons" />
+            <End Role="RaceEvent" EntitySet="RaceEvents" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="mraMaster_EFModelStoreContainer" CdmEntityContainer="MRADatabaseEntities">
+          <EntitySetMapping Name="Drivers">
+            <EntityTypeMapping TypeName="mraMaster_EFModel.Driver">
+              <MappingFragment StoreEntitySet="Driver">
+                <ScalarProperty Name="Driver_ID" ColumnName="Driver_ID" />
+                <ScalarProperty Name="Driver_First" ColumnName="Driver_First" />
+                <ScalarProperty Name="Driver_Last" ColumnName="Driver_Last" />
+                <ScalarProperty Name="Driver_DOB" ColumnName="Driver_DOB" />
+                <ScalarProperty Name="Team_ID" ColumnName="Team_ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EventResults">
+            <EntityTypeMapping TypeName="mraMaster_EFModel.EventResult">
+              <MappingFragment StoreEntitySet="EventResult">
+                <ScalarProperty Name="EventResult_ID" ColumnName="EventResult_ID" />
+                <ScalarProperty Name="Event_ID" ColumnName="Event_ID" />
+                <ScalarProperty Name="Driver_ID" ColumnName="Driver_ID" />
+                <ScalarProperty Name="FinishingPosition" ColumnName="FinishingPosition" />
+                <ScalarProperty Name="Winnings" ColumnName="Winnings" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="RaceEvents">
+            <EntityTypeMapping TypeName="mraMaster_EFModel.RaceEvent">
+              <MappingFragment StoreEntitySet="RaceEvent">
+                <ScalarProperty Name="Event_ID" ColumnName="Event_ID" />
+                <ScalarProperty Name="Season_ID" ColumnName="Season_ID" />
+                <ScalarProperty Name="Location_ID" ColumnName="Location_ID" />
+                <ScalarProperty Name="Event_Name" ColumnName="Event_Name" />
+                <ScalarProperty Name="Event_Date" ColumnName="Event_Date" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="RaceLocations">
+            <EntityTypeMapping TypeName="mraMaster_EFModel.RaceLocation">
+              <MappingFragment StoreEntitySet="RaceLocation">
+                <ScalarProperty Name="Location_ID" ColumnName="Location_ID" />
+                <ScalarProperty Name="Location_Name" ColumnName="Location_Name" />
+                <ScalarProperty Name="Location_Owner" ColumnName="Location_Owner" />
+                <ScalarProperty Name="Location_State" ColumnName="Location_State" />
+                <ScalarProperty Name="Location_Surface" ColumnName="Location_Surface" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Seasons">
+            <EntityTypeMapping TypeName="mraMaster_EFModel.Season">
+              <MappingFragment StoreEntitySet="Season">
+                <ScalarProperty Name="Season_ID" ColumnName="Season_ID" />
+                <ScalarProperty Name="Season_Name" ColumnName="Season_Name" />
+                <ScalarProperty Name="Season_StartDate" ColumnName="Season_StartDate" />
+                <ScalarProperty Name="Season_EndDate" ColumnName="Season_EndDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Teams">
+            <EntityTypeMapping TypeName="mraMaster_EFModel.Team">
+              <MappingFragment StoreEntitySet="Team">
+                <ScalarProperty Name="Team_ID" ColumnName="Team_ID" />
+                <ScalarProperty Name="Team_Name" ColumnName="Team_Name" />
+                <ScalarProperty Name="Team_Address" ColumnName="Team_Address" />
+                <ScalarProperty Name="Team_Description" ColumnName="Team_Description" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Vehicles">
+            <EntityTypeMapping TypeName="mraMaster_EFModel.Vehicle">
+              <MappingFragment StoreEntitySet="Vehicle">
+                <ScalarProperty Name="Vehicle_ID" ColumnName="Vehicle_ID" />
+                <ScalarProperty Name="Driver_ID" ColumnName="Driver_ID" />
+                <ScalarProperty Name="Vehicle_Make" ColumnName="Vehicle_Make" />
+                <ScalarProperty Name="Vehicle_Model" ColumnName="Vehicle_Model" />
+                <ScalarProperty Name="Vehicle_Year" ColumnName="Vehicle_Year" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
